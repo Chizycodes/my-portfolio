@@ -29,7 +29,7 @@ function Projects() {
 	return (
 		<div>
 			<motion.div
-				className="grid grid-cols-1 gap-8 md:grid-cols-3 items-start"
+				className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 items-stretch"
 				variants={containerVariants}
 				initial="hidden"
 				whileInView="visible"
@@ -37,7 +37,7 @@ function Projects() {
 			>
 				{projectsList?.slice(0, showAllProjects ? undefined : 3).map((item) => {
 					return (
-						<motion.div key={item.id} variants={cardVariants}>
+						<motion.div key={item.id} variants={cardVariants} className="h-full">
 							<ProjectCard project={item} />
 						</motion.div>
 					);
@@ -45,10 +45,10 @@ function Projects() {
 			</motion.div>
 
 			{projectsList.length > 3 && !showAllProjects && (
-				<motion.div animate={{ opacity: 1 }} initial={{ opacity: 0 }} transition={{ duration: 1 }} className="mt-8">
+				<motion.div animate={{ opacity: 1 }} initial={{ opacity: 0 }} transition={{ duration: 1 }} className="mt-10 flex justify-center">
 					<Link href="/projects">
-						<div className='max-w-sm md:max-w-2xl border border-neon mx-auto text-center w-full whitespace-nowrap px-8 py-3 rounded-full text-neon hover:bg-fun-pink hover:text-white transition-colors cursor-pointer"'>
-							View All
+						<div className="cursor-pointer whitespace-nowrap rounded-full border border-neon px-8 py-3 text-center text-neon transition-colors duration-200 hover:bg-neon/10">
+							View all projects
 						</div>
 					</Link>
 				</motion.div>

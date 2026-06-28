@@ -1,28 +1,26 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import React, { FC } from 'react';
-import { usePathname, useParams } from 'next/navigation';
+import Link from "next/link";
+import React, { FC } from "react";
 
 interface INavOption {
 	item: {
 		name: string;
 		href: string;
 	};
+	onClick?: () => void;
 }
 
-const NavOption: FC<INavOption> = ({ item }) => {
-	let pathname = usePathname();
-
-	const isActive = pathname.includes(item.name.toLowerCase());
+const NavOption: FC<INavOption> = ({ item, onClick }) => {
 	return (
-		<p
-			className={`border-b-2 cursor-pointer text-text hover:border-neon ${
-				isActive ? 'border-neon' : 'border-transparent'
-			}`}
+		<Link
+			href={item.href}
+			onClick={onClick}
+			className="font-fira text-sm text-text transition-colors duration-200 hover:text-neon"
 		>
-			<Link href={item.href}>{item.name}</Link>
-		</p>
+			<span className="text-neon">#</span>
+			{item.name}
+		</Link>
 	);
 };
 

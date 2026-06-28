@@ -3,58 +3,65 @@ import React from "react";
 import Image from "next/image";
 import { FiGithub } from "react-icons/fi";
 import { FaExternalLinkAlt } from "react-icons/fa";
-import Link from "next/link";
 
-function ProjectCard({ project }: any) {
+type Project = {
+	id: number;
+	title: string;
+	img: string;
+	about: string;
+	tags: string[];
+	role?: string;
+	links: { live?: string; github?: string };
+};
+
+function ProjectCard({ project }: { project: Project }) {
+	const primaryLink = project.links.live || project.links.github;
+
 	return (
-		<div
-			className="max-w-sm mx-auto flex flex-col md:justify-center"
-			key={project.id}
-		>
-			<a
-				href={project.links.live || project.links.github}
-				target="_blank"
-				className={`w-full relative rounded-xl border-neon border p-2 transition hover:-translate-y-2 hover:opacity-75`}
-			>
-				<Image width={300} height={200} className="w-full h-60 rounded-md" src={project.img} alt={project.title} />
+		<article className="glass glass-hover group flex h-full flex-col overflow-hidden rounded-2xl">
+			<a href={primaryLink} target="_blank" rel="noreferrer" className="relative block overflow-hidden">
+				<Image
+					width={600}
+					height={400}
+					sizes="(max-width: 768px) 100vw, 33vw"
+					className="h-52 w-full object-cover transition-transform duration-500 group-hover:scale-105"
+					src={project.img}
+					alt={project.title}
+				/>
+				<span className="absolute inset-0 bg-gradient-to-t from-bgblue/70 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 			</a>
 
-			<div className="w-full mt-5">
-				<div className="flex justify-between">
-					<a href={project.links.live || project.links.github} target="_blank">
-						<h3 className="text-lg font-bold text-neon">{project.title}</h3>
+			<div className="flex flex-1 flex-col p-5">
+				<div className="flex items-start justify-between gap-2">
+					<a href={primaryLink} target="_blank" rel="noreferrer">
+						<h3 className="text-lg font-bold text-text transition-colors group-hover:text-neon">{project.title}</h3>
+						{project.role && <p className="font-fira text-xs text-textDark">{project.role}</p>}
 					</a>
-					<div className="space-x-2 flex gap-2 text-neon">
+					<div className="flex items-center gap-3 text-neon">
 						{project.links.live && (
-							<a href={project.links.live} target="_blank" rel="noreferrer">
-								<FaExternalLinkAlt />
+							<a href={project.links.live} target="_blank" rel="noreferrer" aria-label={`${project.title} live site`}>
+								<FaExternalLinkAlt size={15} />
 							</a>
 						)}
 						{project.links.github && (
-							<a href={project.links.github} target="_blank" rel="noreferrer">
-								<FiGithub />
+							<a href={project.links.github} target="_blank" rel="noreferrer" aria-label={`${project.title} source code`}>
+								<FiGithub size={17} />
 							</a>
 						)}
 					</div>
 				</div>
 
-				<p className="text-textDark text-left text-sm">{project.about}</p>
+				<p className="mt-3 text-sm text-textDark">{project.about}</p>
 
-				<ul className="flex flex-wrap items-center mt-2 -ml-2 list-none">
-					{project.tags.map((tag: any) => {
-						return (
-							<li key={tag}>
-								<Link href={`/projects/tag/${tag}`}>
-									<div className="m-1 rounded-lg text-sm bg-darkerBlue py-1 px-2 cursor-pointer hover:opacity-75">
-										{tag}
-									</div>
-								</Link>
-							</li>
-						);
-					})}
+				<ul className="mt-4 flex flex-wrap gap-2 pt-1">
+					{project.tags.map((tag) => (
+						<li key={tag} className="chip">
+							{tag}
+						</li>
+					))}
 				</ul>
 			</div>
-		</div>
+		</article>
 	);
 }
 

@@ -1,24 +1,23 @@
-'use client';
-import { About } from '@/components/about';
-import { Intro } from '@/components/intro/Intro';
-import { ProjectsComp } from '@/components/projects';
-import { Skills } from '@/components/skills';
-import Contact from '@/components/contact';
-import AOS from 'aos';
-import 'aos/dist/aos.css';
-import { useEffect } from 'react';
+import { About } from "@/components/about";
+import { Intro } from "@/components/intro/Intro";
+import { ProjectsComp } from "@/components/projects";
+import { Skills } from "@/components/skills";
+import { Stats } from "@/components/stats";
+import { Experience } from "@/components/experience";
+import { Education } from "@/components/education";
+import Contact from "@/components/contact";
 
 export default function Home() {
-	useEffect(() => {
-		AOS.init();
-	}, []);
 	return (
-		<div className="pb-40 md:pb-20 w-full">
+		<div className="w-full pb-24">
 			<Intro />
-			<div className="space-y-16">
+			<div className="space-y-20 md:space-y-28">
+				<Stats />
 				<About />
+				<Experience />
 				<ProjectsComp />
 				<Skills />
+				<Education />
 				<Contact />
 			</div>
 		</div>

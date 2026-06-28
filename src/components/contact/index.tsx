@@ -1,17 +1,12 @@
 "use client";
 import React from "react";
-import { LineSvg } from "@/assets/icons";
 import data from "@/data";
 import ContactButtons from "./ContactButtons";
 import { motion } from "framer-motion";
 
 const containerVariants = {
 	hidden: {},
-	visible: {
-		transition: {
-			staggerChildren: 0.2,
-		},
-	},
+	visible: { transition: { staggerChildren: 0.15 } },
 };
 
 const itemVariants = {
@@ -21,34 +16,49 @@ const itemVariants = {
 
 const Contact = () => {
 	return (
-		<section className="pt-5">
-			<div className="z-50 flex flex-col items-center justify-center w-full" id="contact">
-				<motion.div
-					className="flex items-center justify-center mt-10 space-x-5"
-					initial={{ opacity: 0, y: 30 }}
-					whileInView={{ opacity: 1, y: 0 }}
-					transition={{ duration: 0.6 }}
-					viewport={{ once: true, amount: 0.2 }}
+		<section id="contact" className="scroll-mt-24">
+			<motion.div
+				className="glass mx-auto flex max-w-3xl flex-col items-center rounded-3xl px-6 py-12 text-center md:px-12"
+				initial={{ opacity: 0, y: 30 }}
+				whileInView={{ opacity: 1, y: 0 }}
+				transition={{ duration: 0.6 }}
+				viewport={{ once: true, amount: 0.2 }}
+			>
+				<span className="inline-flex items-center gap-2 rounded-full border border-stroke bg-darkerBlue/50 px-4 py-1.5 text-xs text-neon">
+					<span className="h-2 w-2 animate-pulse rounded-full bg-neon" />
+					Open to opportunities
+				</span>
+
+				<h2 className="mt-6 text-3xl font-bold md:text-5xl">
+					Let&apos;s <span className="gradient-text">build</span> something
+				</h2>
+
+				<p className="mt-4 max-w-xl text-textDark">
+					Based in {data.location} and working with teams everywhere. Whether you have a role, a project, or just want
+					to talk tech, my inbox is always open.
+				</p>
+
+				<a
+					href={`mailto:${data.email}`}
+					className="mt-6 font-fira text-lg text-neon transition-colors hover:text-violet"
 				>
-					<LineSvg className="relative w-20 h-1 md:w-60" />
-					<h2 className="text-xl text-text md:text-4xl whitespace-nowrap">Get in Touch</h2>
-					<LineSvg className="relative w-20 h-1 md:w-60" />
-				</motion.div>
+					{data.email}
+				</a>
 
 				<motion.div
-					className="flex flex-wrap items-center justify-center mx-auto mt-8"
+					className="mt-8 flex flex-wrap items-center justify-center gap-4"
 					variants={containerVariants}
 					initial="hidden"
 					whileInView="visible"
 					viewport={{ once: true, amount: 0.2 }}
 				>
-					{data.links.map(({ icon, link, name }, i) => (
+					{data.links.map(({ icon, link, name }) => (
 						<motion.div key={name} variants={itemVariants}>
-							<ContactButtons icon={icon} link={link} marginLeft={i === 0 ? "ml-0" : "ml-6 md:ml-10"} name={name} />
+							<ContactButtons icon={icon} link={link} name={name} />
 						</motion.div>
 					))}
 				</motion.div>
-			</div>
+			</motion.div>
 		</section>
 	);
 };
