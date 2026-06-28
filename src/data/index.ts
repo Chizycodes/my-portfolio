@@ -3,7 +3,7 @@ const data = {
 	fullName: "Joy Chisom Okwudire",
 	image: "/avatar-opt.jpg",
 	username: "chizycodes",
-	location: "Gothenburg, Sweden",
+	location: "Sweden",
 	yearsExperience: 6,
 	email: "okwudirejoy@gmail.com",
 	resumeUrl: "/resume/Joy-Okwudire-CV.pdf",
@@ -13,7 +13,7 @@ const data = {
 	intro:
 		"I build cloud-native web applications across the stack, from scalable React and TypeScript frontends to reliable backend APIs in Node.js and Java. I am currently delivering healthcare software in Sweden.",
 	about: [
-		`Hi, I'm Joy, a Full-stack Software Engineer with 6 years of experience building cloud-native web applications. I currently build healthcare software in Gothenburg, Sweden, delivering end-to-end features across React, Spring Boot, MySQL and AWS, from product requirements through to production.`,
+		`Hi, I'm Joy, a Full-stack Software Engineer with 6 years of experience building cloud-native web applications. I currently build healthcare software in Sweden, delivering end-to-end features across React, Spring Boot, MySQL and AWS, from product requirements through to production.`,
 
 		`I work comfortably across the stack with React, TypeScript, Next.js and Node.js, and I am equally at home in Java and Spring Boot on the backend. I care about scalable frontend architecture, clean reusable patterns and dependable APIs that hold up as products grow.`,
 

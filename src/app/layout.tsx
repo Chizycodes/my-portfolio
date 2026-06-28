@@ -21,7 +21,7 @@ const firaCode = Fira_Code({
 	display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://joyokwudire.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://joy-okwudire.vercel.app";
 const title = `${data.name} | ${data.profession}`;
 
 export const metadata: Metadata = {

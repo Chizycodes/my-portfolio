@@ -38,13 +38,6 @@ const Contact = () => {
 					to talk tech, my inbox is always open.
 				</p>
 
-				<a
-					href={`mailto:${data.email}`}
-					className="mt-6 font-fira text-lg text-neon transition-colors hover:text-violet"
-				>
-					{data.email}
-				</a>
-
 				<motion.div
 					className="mt-8 flex flex-wrap items-center justify-center gap-4"
 					variants={containerVariants}
