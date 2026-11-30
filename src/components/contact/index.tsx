@@ -25,7 +25,7 @@ const Contact = () => {
 				viewport={{ once: true, amount: 0.2 }}
 			>
 				<span className="inline-flex items-center gap-2 rounded-full border border-stroke bg-darkerBlue/50 px-4 py-1.5 text-xs text-neon">
-					<span className="h-2 w-2 animate-pulse rounded-full bg-neon" />
+					{/* <span className="h-2 w-2 animate-pulse rounded-full bg-neon" /> */}
 					Open to opportunities
 				</span>
 
