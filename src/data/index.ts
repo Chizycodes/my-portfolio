@@ -278,7 +278,7 @@ const data = {
 		{
 			company: "Talenttic Tech Hub",
 			role: "Frontend Developer",
-			start: "May 2021",
+			start: "May 2020",
 			end: "Mar 2022",
 			location: "Kaduna, Nigeria",
 			points: [
